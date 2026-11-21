@@ -1,7 +1,7 @@
 ## Interface: 30300
 ## Title: WIM
 ## Author: Pazza (Bronzebeard) fix buttons fxpw
-## Version: 3.3.10
+## Version: 3.3.11
 ## Notes: Give whispers an instant messenger feel.
 ## eMail: johnlangone@gmail.com
 ## X-Email: johnlangone@gmail.com
@@ -14,7 +14,7 @@
 ## X-Curse-Project-Name: WIM (WoW Instant Messenger) v3
 ## X-Curse-Project-ID: wim-3
 ## X-Curse-Repository-ID: wow/wim-3/mainline
-## X-Sirus-Update: https://github.com/fxpw/WIM/tree/master
+## X-Sirus-Update: https://github.com/Accidev-Addons/Wim/tree/main
 Libs\Includes.xml
 Sources\Namespace.lua
 Sources\Locale.lua
