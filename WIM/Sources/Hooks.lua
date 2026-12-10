@@ -20,24 +20,6 @@ local function hookChatFrameEditBox(editBox)
 				end
 			end )
 
-
-        editBox.wimIsVisible = editBox.IsVisible;
-        editBox.IsVisible = function(self)
-				if(WIM.EditBoxInFocus) then
-					return true;
-				else
-					return self:wimIsVisible();
-				end
-			end
-        editBox.wimIsShown = editBox.IsShown;
-        editBox.IsShown = function(self)
-				if(WIM.EditBoxInFocus) then
-					return true;
-				else
-					return self:wimIsShown();
-				end
-			end
-
         -- can not hook GetText() because it taints the chat bar. Breaks /tar
         hooksecurefunc(editBox, "SetText", function(self,theText)
 				local firstChar = "";
@@ -63,7 +45,7 @@ hooksecurefunc("ChatEdit_ActivateChat", function(editBox)
    
 function WIM.getVisibleChatFrameEditBox()
     for eb in pairs(Hooked_ChatFrameEditBoxes) do
-        if _G[eb]:wimIsVisible() then
+        if _G[eb]:IsVisible() then
             return _G[eb];
         end
     end
@@ -73,20 +55,18 @@ end
 -------------------------------------------------------------------------------------------
 
 -- linking hooks
-local ChatEdit_GetActiveWindow_orig = ChatEdit_GetActiveWindow;
-function ChatEdit_GetActiveWindow()
-    --[[
-    --local tb = debugstack();
-    --DEFAULT_CHAT_FRAME:AddMessage(tb);
-    if(WIM.EditBoxInFocus) then
-        -- if WIM has focus, see where its coming from first...
-        -- if from ChatEdit_InsertLink, return EditBoxInFocus, otherwise, return normal.
-        if(tb:match('ChatEdit_InsertLink')) then
-            return WIM.EditBoxInFocus;
-        end
+-- Replacing ChatEdit_GetActiveWindow or edit box methods taints Blizzard code that calls them and blocks protected actions.
+hooksecurefunc("ChatEdit_InsertLink", function(text)
+    if(text and WIM.EditBoxInFocus and not ChatEdit_GetActiveWindow()) then
+        WIM.EditBoxInFocus:Insert(text);
     end
-    ]]
-    return WIM.EditBoxInFocus or ChatEdit_GetActiveWindow_orig();
+end);
+if(ChatEdit_TryInsertChatLink) then
+    hooksecurefunc("ChatEdit_TryInsertChatLink", function(link)
+        if(link and WIM.EditBoxInFocus and not ChatEdit_GetActiveWindow() and IsModifiedClick("CHATLINK")) then
+            WIM.EditBoxInFocus:Insert(link);
+        end
+    end);
 end
 
 
