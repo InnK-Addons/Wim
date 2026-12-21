@@ -1,7 +1,9 @@
 ## Interface: 30300
 ## Title: WIM
 ## Author: Pazza (Bronzebeard) fix buttons fxpw
-## Version: 3.3.14
+## Version: 3.3.15
+## X-InnK: 1
+## X-InnK-Name: WIM
 ## Notes: Give whispers an instant messenger feel.
 ## eMail: johnlangone@gmail.com
 ## X-Email: johnlangone@gmail.com
